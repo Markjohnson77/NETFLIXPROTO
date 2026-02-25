@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --cinema-teal: #0d2527;
+    --cinema-teal-light: #164044;
+    --cinema-accent: #84cc16; /* Lime/Green for the rating ring */
+    --netflix-red: #E50914;
+}
+
+@layer base {
+    body {
+        @apply bg-[#040c0d] text-white selection:bg-netflix-red selection:text-white font-sans;
+        overflow-x: hidden;
+    }
+}
+
+@layer components {
+    .glass {
+        @apply bg-white bg-opacity-10 backdrop-blur-md border border-white border-opacity-20;
+    }
+
+    .glass-dark {
+        @apply bg-black bg-opacity-40 backdrop-blur-lg border border-white border-opacity-10;
+    }
+
+    .btn-primary {
+        @apply px-6 py-2 bg-white text-black font-bold rounded-md hover:bg-opacity-80 transition-all active:scale-95;
+    }
+
+    .btn-secondary {
+        @apply px-6 py-2 bg-gray-500 bg-opacity-40 text-white font-bold rounded-md hover:bg-opacity-60 backdrop-blur-sm transition-all active:scale-95;
+    }
+}
+
+@layer utilities {
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .text-glow {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .bg-main-gradient {
+        background: radial-gradient(circle at top right, var(--cinema-teal-light), transparent),
+                    linear-gradient(to bottom, transparent, #040c0d);
+    }
+}
