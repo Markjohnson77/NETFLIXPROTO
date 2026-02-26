@@ -9,6 +9,25 @@ const MovieGrid = ({ movies, isLoading, title = "Popular Selection" }) => {
         return <LoadingSpinner />;
     }
 
+    if (!movies || movies.length === 0) {
+        return (
+            <div className="container mx-auto px-6 py-20 text-center">
+                <h2 className="text-2xl font-black text-white uppercase italic tracking-tighter mb-4">No content found</h2>
+                <p className="text-gray-500 max-w-md mx-auto">
+                    We couldn't load any movies. Please make sure the backend server is running on port 5000.
+                </p>
+                <div className="mt-10">
+                    <button 
+                        onClick={() => window.location.reload()}
+                        className="bg-[#FF4B2B] text-white font-black uppercase py-4 px-8 rounded-xl hover:shadow-[0_0_20px_rgba(255,75,43,0.4)] transition-all text-sm tracking-widest"
+                    >
+                        Try Refreshing
+                    </button>
+                </div>
+            </div>
+        );
+    }
+
     const titleParts = title.split(' ');
 
     return (
